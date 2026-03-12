@@ -1,0 +1,31 @@
+
+version: "3.8"
+
+services:
+
+  sensor-service:
+    build: .
+    ports:
+      - "8000:8000"
+    mem_limit: 80m
+    restart: always
+
+  prometheus:
+    image: prom/prometheus:v2.51.0
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml
+    command:
+      - "--config.file=/etc/prometheus/prometheus.yml"
+      - "--storage.tsdb.retention.time=2h"
+      - "--storage.tsdb.wal-compression"
+    ports:
+      - "9090:9090"
+    mem_limit: 120m
+    restart: always
+
+  grafana:
+    image: grafana/grafana:10.4.2
+    ports:
+      - "3000:3000"
+    mem_limit: 90m
+    restart: always
